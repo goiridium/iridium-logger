@@ -1,7 +1,7 @@
 package example
 
 import (
-	iridiumlogs "github.com/asosick/iridium-logger"
+	iridiumlogs "github.com/goiridium/iridium-logger"
 	"github.com/goiridium/iridium/core/form"
 	"github.com/goiridium/iridium/core/page/pages"
 	"github.com/goiridium/iridium/network/wrapper"

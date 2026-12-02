@@ -11,7 +11,7 @@ import (
 	"os"
 	"time"
 
-	iridiumlogs "github.com/asosick/iridium-logger"
+	iridiumlogs "github.com/goiridium/iridium-logger"
 	iridiumconfig "github.com/goiridium/iridium/config"
 	"github.com/goiridium/iridium/core/auth/user"
 	"github.com/goiridium/iridium/core/context/ctxkeys"

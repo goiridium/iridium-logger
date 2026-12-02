@@ -33,7 +33,7 @@ The browser bundle is framework-light. It does not require React, an iframe, a s
 ## Installation
 
 ```sh
-go get github.com/asosick/iridium-logger
+go get github.com/goiridium/iridium-logger
 ```
 
 This version targets Iridium `v0.2.0-alpha.1` and HTMX 4.
