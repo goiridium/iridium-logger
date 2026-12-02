@@ -10,7 +10,7 @@ test('a logfmt line has its time, level and message', () => {
   assert.equal(entry.message, 'Disk "low"');
 });
 
-// A CAP-1000 request is logged as XML, whose time attribute is not a log time.
+// A device request logged as XML, whose time attribute is not a log time.
 test('a line that only contains key=value pairs is plain text', () => {
   const entry = parseEntry('<request id="1000" command="add" time="Fri Oct 09 23:59:55 EDT 2026" type="push">');
   assert.equal(entry.structured, false);

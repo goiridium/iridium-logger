@@ -28,11 +28,11 @@ test('a successful response is saved under the server filename', async () => {
     ok: true,
     status: 200,
     blob: async () => ({}),
-    headers: { get: () => 'attachment; filename="Cap-1000 Log For Unit # 0.TXT"' },
+    headers: { get: () => 'attachment; filename="Device Log For Unit # 0.TXT"' },
   });
   const result = await downloadLog('/admin/logs/stream?source=x&download=1', { fetch, document, URL: fakeURL });
   assert.equal(result.ok, true);
-  assert.deepEqual(document.clicked, [{ href: 'blob:log', download: 'Cap-1000 Log For Unit # 0.TXT' }]);
+  assert.deepEqual(document.clicked, [{ href: 'blob:log', download: 'Device Log For Unit # 0.TXT' }]);
 });
 
 test('filenames are read from plain, quoted and encoded dispositions', () => {
