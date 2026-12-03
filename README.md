@@ -112,7 +112,7 @@ Use `Directory` and `SourceFn` on the field to resolve the selected filename fro
 ```go
 iridiumlogs.New[Model]("RuntimeLogs", "/admin/logs/stream").
 	Directory("logs").
-	SourceFn(func(ctx *ctxForm.Field[Model]) string {
+	SourceFn(func(ctx *ctxform.Field[Model]) string {
 		filename, _ := Get[string](ctx, "File")
 		return filename
 	})
@@ -152,7 +152,7 @@ iridiumlogs.New[Model]("ApplicationLogs", "/admin/logs/stream").
 Configuration methods:
 
 - `Source(id)` selects a fixed source configured on the handler.
-- `SourceFn(fn)` resolves the source ID from `*ctxForm.Field[T]`.
+- `SourceFn(fn)` resolves the source ID from `*ctxform.Field[T]`.
 - `Directory(id)` selects a configured directory source.
 - `Endpoint(url)` and `EndpointFn(fn)` set or resolve the stream endpoint.
 - `Height(cssSize)` sets the viewer's CSS block size.

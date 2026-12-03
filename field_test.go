@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/goiridium/iridium/core/asset"
-	"github.com/goiridium/iridium/core/context/ctxForm"
+	"github.com/goiridium/iridium/core/context/ctxform"
 	"github.com/goiridium/iridium/core/field"
 )
 
@@ -26,7 +26,7 @@ func TestFormLogViewerResolvesAsPresentationalField(t *testing.T) {
 		InitialLines(75).
 		MaxEntries(1200)
 
-	concrete, ok := resolvable.Resolve(&ctxForm.Field[testModel]{}).(*LogViewerConcrete)
+	concrete, ok := resolvable.Resolve(&ctxform.Field[testModel]{}).(*LogViewerConcrete)
 	if !ok {
 		t.Fatal("expected a LogViewerConcrete")
 	}
@@ -78,7 +78,7 @@ func TestFormLogViewerDownloadIsOptIn(t *testing.T) {
 
 	concrete := New[testModel]("RuntimeLogs", "/logs/stream").
 		Download().
-		Resolve(&ctxForm.Field[testModel]{}).(*LogViewerConcrete)
+		Resolve(&ctxform.Field[testModel]{}).(*LogViewerConcrete)
 
 	if !concrete.Download {
 		t.Fatal("download should be enabled")
@@ -98,11 +98,11 @@ func TestFormLogViewerLevelsFnResolvesAndCanHideControls(t *testing.T) {
 
 	var called bool
 	concrete := New[testModel]("RuntimeLogs", "/logs/stream").
-		LevelsFn(func(*ctxForm.Field[testModel]) []string {
+		LevelsFn(func(*ctxform.Field[testModel]) []string {
 			called = true
 			return []string{"debug", "error"}
 		}).
-		Resolve(&ctxForm.Field[testModel]{}).(*LogViewerConcrete)
+		Resolve(&ctxform.Field[testModel]{}).(*LogViewerConcrete)
 
 	if !called {
 		t.Fatal("levels resolver was not called")
@@ -112,8 +112,8 @@ func TestFormLogViewerLevelsFnResolvesAndCanHideControls(t *testing.T) {
 	}
 
 	hidden := New[testModel]("RuntimeLogs", "/logs/stream").
-		LevelsFn(func(*ctxForm.Field[testModel]) []string { return nil }).
-		Resolve(&ctxForm.Field[testModel]{}).(*LogViewerConcrete)
+		LevelsFn(func(*ctxform.Field[testModel]) []string { return nil }).
+		Resolve(&ctxform.Field[testModel]{}).(*LogViewerConcrete)
 	if hidden.Levels != "" {
 		t.Fatalf("resolved hidden levels = %q, want empty", hidden.Levels)
 	}
@@ -132,7 +132,7 @@ func TestFormLogViewerCanHideClearControl(t *testing.T) {
 
 	concrete := New[testModel]("RuntimeLogs", "/logs/stream").
 		WithoutClear().
-		Resolve(&ctxForm.Field[testModel]{}).(*LogViewerConcrete)
+		Resolve(&ctxform.Field[testModel]{}).(*LogViewerConcrete)
 
 	if concrete.Clearable {
 		t.Fatal("clear control should be disabled")
@@ -157,7 +157,7 @@ func TestFormLogViewerIsNotAnOmittedControl(t *testing.T) {
 	if !ok {
 		t.Fatal("log viewer must describe its checkpoint parameters")
 	}
-	if missing := descriptor.StateCodecParameters(&ctxForm.Field[testModel]{})["missing"]; missing != "retain" {
+	if missing := descriptor.StateCodecParameters(&ctxform.Field[testModel]{})["missing"]; missing != "retain" {
 		t.Fatalf("missing control policy = %q, want retain", missing)
 	}
 }

@@ -8,8 +8,8 @@ import (
 	"github.com/a-h/templ"
 	"github.com/goiridium/iridium/bootstrap/extend"
 	"github.com/goiridium/iridium/core"
-	"github.com/goiridium/iridium/core/context/ctxBase"
-	"github.com/goiridium/iridium/core/context/ctxForm"
+	"github.com/goiridium/iridium/core/context/ctxbase"
+	"github.com/goiridium/iridium/core/context/ctxform"
 	"github.com/goiridium/iridium/core/field"
 	"github.com/goiridium/iridium/core/rules"
 	"github.com/goiridium/iridium/core/tools"
@@ -22,18 +22,18 @@ var registeredFieldTypes sync.Map
 // FormLogViewer is a presentational Iridium form field for a configured log source.
 type FormLogViewer[T core.Model] struct {
 	*field.BaseFormFieldResolvable[T]
-	EndpointStr     tools.Resolvable[*ctxForm.Field[T], string]
-	SourceStr       tools.Resolvable[*ctxForm.Field[T], string]
-	DirectoryStr    tools.Resolvable[*ctxForm.Field[T], string]
-	HeightStr       tools.Resolvable[*ctxForm.Field[T], string]
-	LevelsStr       tools.Resolvable[*ctxForm.Field[T], string]
-	InitialLinesInt tools.Resolvable[*ctxForm.Field[T], int]
-	MaxEntriesInt   tools.Resolvable[*ctxForm.Field[T], int]
-	SearchableBool  tools.Resolvable[*ctxForm.Field[T], bool]
-	ClearableBool   tools.Resolvable[*ctxForm.Field[T], bool]
-	FollowBool      tools.Resolvable[*ctxForm.Field[T], bool]
-	DownloadBool    tools.Resolvable[*ctxForm.Field[T], bool]
-	ANSIBool        tools.Resolvable[*ctxForm.Field[T], bool]
+	EndpointStr     tools.Resolvable[*ctxform.Field[T], string]
+	SourceStr       tools.Resolvable[*ctxform.Field[T], string]
+	DirectoryStr    tools.Resolvable[*ctxform.Field[T], string]
+	HeightStr       tools.Resolvable[*ctxform.Field[T], string]
+	LevelsStr       tools.Resolvable[*ctxform.Field[T], string]
+	InitialLinesInt tools.Resolvable[*ctxform.Field[T], int]
+	MaxEntriesInt   tools.Resolvable[*ctxform.Field[T], int]
+	SearchableBool  tools.Resolvable[*ctxform.Field[T], bool]
+	ClearableBool   tools.Resolvable[*ctxform.Field[T], bool]
+	FollowBool      tools.Resolvable[*ctxform.Field[T], bool]
+	DownloadBool    tools.Resolvable[*ctxform.Field[T], bool]
+	ANSIBool        tools.Resolvable[*ctxform.Field[T], bool]
 }
 
 // LogViewerConcrete is the request-resolved form field rendered by Iridium.
@@ -61,18 +61,18 @@ func New[T core.Model](name, endpoint string) *FormLogViewer[T] {
 	base.DoNotRetainState()
 	return &FormLogViewer[T]{
 		BaseFormFieldResolvable: base,
-		EndpointStr:             staticValue[*ctxForm.Field[T]](endpoint),
-		SourceStr:               staticValue[*ctxForm.Field[T]]("application"),
-		DirectoryStr:            staticValue[*ctxForm.Field[T]](""),
-		HeightStr:               staticValue[*ctxForm.Field[T]]("32rem"),
-		LevelsStr:               staticValue[*ctxForm.Field[T]]("TRACE,DEBUG,INFO,WARN,ERROR,FATAL,PANIC"),
-		InitialLinesInt:         staticValue[*ctxForm.Field[T]](defaultInitialLines),
-		MaxEntriesInt:           staticValue[*ctxForm.Field[T]](5_000),
-		SearchableBool:          staticValue[*ctxForm.Field[T]](true),
-		ClearableBool:           staticValue[*ctxForm.Field[T]](true),
-		FollowBool:              staticValue[*ctxForm.Field[T]](true),
-		DownloadBool:            staticValue[*ctxForm.Field[T]](false),
-		ANSIBool:                staticValue[*ctxForm.Field[T]](true),
+		EndpointStr:             staticValue[*ctxform.Field[T]](endpoint),
+		SourceStr:               staticValue[*ctxform.Field[T]]("application"),
+		DirectoryStr:            staticValue[*ctxform.Field[T]](""),
+		HeightStr:               staticValue[*ctxform.Field[T]]("32rem"),
+		LevelsStr:               staticValue[*ctxform.Field[T]]("TRACE,DEBUG,INFO,WARN,ERROR,FATAL,PANIC"),
+		InitialLinesInt:         staticValue[*ctxform.Field[T]](defaultInitialLines),
+		MaxEntriesInt:           staticValue[*ctxform.Field[T]](5_000),
+		SearchableBool:          staticValue[*ctxform.Field[T]](true),
+		ClearableBool:           staticValue[*ctxform.Field[T]](true),
+		FollowBool:              staticValue[*ctxform.Field[T]](true),
+		DownloadBool:            staticValue[*ctxform.Field[T]](false),
+		ANSIBool:                staticValue[*ctxform.Field[T]](true),
 	}
 }
 
@@ -83,7 +83,7 @@ func (r *FormLogViewer[T]) Source(source string) *FormLogViewer[T] {
 }
 
 // SourceFn resolves the source from the current form request.
-func (r *FormLogViewer[T]) SourceFn(fn func(*ctxForm.Field[T]) string) *FormLogViewer[T] {
+func (r *FormLogViewer[T]) SourceFn(fn func(*ctxform.Field[T]) string) *FormLogViewer[T] {
 	tools.SetFieldValue(&r.SourceStr, fn)
 	return r
 }
@@ -101,7 +101,7 @@ func (r *FormLogViewer[T]) Endpoint(endpoint string) *FormLogViewer[T] {
 }
 
 // EndpointFn resolves the stream URL from the current form request.
-func (r *FormLogViewer[T]) EndpointFn(fn func(*ctxForm.Field[T]) string) *FormLogViewer[T] {
+func (r *FormLogViewer[T]) EndpointFn(fn func(*ctxform.Field[T]) string) *FormLogViewer[T] {
 	tools.SetFieldValue(&r.EndpointStr, fn)
 	return r
 }
@@ -120,8 +120,8 @@ func (r *FormLogViewer[T]) Levels(levels ...string) *FormLogViewer[T] {
 
 // LevelsFn resolves the visible level toggles from the current form request.
 // Return nil or an empty slice to hide the level controls for the current value.
-func (r *FormLogViewer[T]) LevelsFn(fn func(*ctxForm.Field[T]) []string) *FormLogViewer[T] {
-	tools.SetFieldValue(&r.LevelsStr, func(ctx *ctxForm.Field[T]) string {
+func (r *FormLogViewer[T]) LevelsFn(fn func(*ctxform.Field[T]) []string) *FormLogViewer[T] {
+	tools.SetFieldValue(&r.LevelsStr, func(ctx *ctxform.Field[T]) string {
 		return normalizeLevels(fn(ctx))
 	})
 	return r
@@ -189,7 +189,7 @@ func (r *FormLogViewer[T]) ColumnSpan(columns int) *FormLogViewer[T] {
 }
 
 // HiddenFn conditionally removes the viewer from the form.
-func (r *FormLogViewer[T]) HiddenFn(fn func(*ctxForm.Field[T]) bool) *FormLogViewer[T] {
+func (r *FormLogViewer[T]) HiddenFn(fn func(*ctxform.Field[T]) bool) *FormLogViewer[T] {
 	tools.SetFieldValue(&r.HiddenBool, fn)
 	return r
 }
@@ -216,12 +216,12 @@ func (r *FormLogViewer[T]) Copy() field.IFormFieldResolvable[T] {
 // control. Without it, a visible viewer is sealed as an editable control
 // expecting an empty value, and the next request from the form is refused
 // because the browser never sends one.
-func (r *FormLogViewer[T]) StateCodecParameters(*ctxForm.Field[T]) map[string]string {
+func (r *FormLogViewer[T]) StateCodecParameters(*ctxform.Field[T]) map[string]string {
 	return map[string]string{"missing": "retain"}
 }
 
-func (r *FormLogViewer[T]) Resolve(ctx *ctxForm.Field[T]) field.IField {
-	return extend.MustResolveConcreteWithContext[*FormLogViewer[T], *LogViewerConcrete, *ctxForm.Field[T]](
+func (r *FormLogViewer[T]) Resolve(ctx *ctxform.Field[T]) field.IField {
+	return extend.MustResolveConcreteWithContext[*FormLogViewer[T], *LogViewerConcrete, *ctxform.Field[T]](
 		ctx, logViewerResolver, r,
 	)
 }
@@ -242,9 +242,9 @@ func registerFieldResolver[T core.Model]() {
 	if _, loaded := registeredFieldTypes.LoadOrStore(typeKey, struct{}{}); loaded {
 		return
 	}
-	extend.RegisterContextResolver[*FormLogViewer[T], *LogViewerConcrete, *ctxForm.Field[T]](
+	extend.RegisterContextResolver[*FormLogViewer[T], *LogViewerConcrete, *ctxform.Field[T]](
 		logViewerResolver,
-		func(ctx *ctxForm.Field[T], value *FormLogViewer[T]) (*LogViewerConcrete, error) {
+		func(ctx *ctxform.Field[T], value *FormLogViewer[T]) (*LogViewerConcrete, error) {
 			return &LogViewerConcrete{
 				BaseFormFieldConcrete: value.BaseFormFieldResolvable.Resolve(ctx),
 				Endpoint:              value.EndpointStr.Get(ctx),
@@ -264,7 +264,7 @@ func registerFieldResolver[T core.Model]() {
 	)
 }
 
-func staticValue[Context ctxBase.CustomContext, Value any](value Value) tools.Resolvable[Context, Value] {
+func staticValue[Context ctxbase.CustomContext, Value any](value Value) tools.Resolvable[Context, Value] {
 	return tools.Resolvable[Context, Value]{IsStatic: true, StaticValue: value}
 }
 
