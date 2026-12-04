@@ -36,7 +36,7 @@ The browser bundle is framework-light. It does not require React, an iframe, a s
 go get github.com/goiridium/iridium-logger
 ```
 
-This version targets Iridium `v0.2.0-alpha.1` and HTMX 4.
+This version needs Go 1.27 and Iridium `v0.2.0-alpha.9` or newer, which ships HTMX 4.
 
 The compiled JavaScript and CSS are embedded in the Go package. Applications using the plugin do not need to run npm. npm is only required when developing the plugin's frontend assets.
 
@@ -113,7 +113,7 @@ Use `Directory` and `SourceFn` on the field to resolve the selected filename fro
 iridiumlogs.New[Model]("RuntimeLogs", "/admin/logs/stream").
 	Directory("logs").
 	SourceFn(func(ctx *ctxform.Field[Model]) string {
-		filename, _ := Get[string](ctx, "File")
+		filename, _ := ctx.Get("File")
 		return filename
 	})
 ```
