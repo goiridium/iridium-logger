@@ -36,7 +36,7 @@ The browser bundle is framework-light. It does not require React, an iframe, a s
 go get github.com/goiridium/iridium-logger
 ```
 
-This version needs Go 1.27 and Iridium `v0.3.0-alpha.1` or newer, which ships HTMX 4.
+This version needs Go 1.27 and Iridium `v0.3.0-alpha.2` or newer, which ships HTMX 4.
 
 The compiled JavaScript and CSS are embedded in the Go package. Applications using the plugin do not need to run npm. npm is only required when developing the plugin's frontend assets.
 
